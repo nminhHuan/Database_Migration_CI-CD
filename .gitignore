@@ -1,3 +1,6 @@
+# AI agent instructions (giữ ở máy local, không push lên GitHub)
+AGENTS.md
+
 # Secrets & AWS credentials (TUYỆT ĐỐI KHÔNG COMMIT)
 .env
 .env.*
@@ -8,23 +11,28 @@ credentials
 aws-credentials*
 *secret*
 !scripts/aws/*
+!learner/*
 !docs/*
+!work/*
+!guide/*
 
 # Liquibase runtime files chứa thông tin kết nối thật
 liquibase/liquibase.properties
 *.tmp.properties
 
-# Python
+# Python & IaC state
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Terraform (phòng hờ)
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
+
+# Thư mục tạm/báo cáo ngoài
+reports/
+support/
 
 # OS & Editor
 .DS_Store

@@ -1,0 +1,65 @@
+# Tuần 2 — Triển khai lõi trên AWS và kiểm thử từng thành phần
+
+## Mục tiêu
+
+Dựng hoàn chỉnh các thành phần lõi trên AWS Academy Learner Lab (`us-east-1`): hai database **RDS PostgreSQL (`dev` & `prod`)**, hai máy **EC2 (`dev` & `prod`)** cài sẵn CodeDeploy Agent + Liquibase CLI + Flask app mẫu, **`appspec.yml` + hook scripts** đảm bảo chạy migration **trước** `ApplicationStart`, và kiểm thử triển khai thành công qua AWS CodeDeploy dùng `LabRole`.
+
+**Trạng thái:** kế hoạch, chưa triển khai thực tế trên AWS. Chỉ cập nhật worklog và bằng chứng khi có kết quả chạy thật (Deployment ID, RDS endpoint, log Liquibase).
+
+## Công việc và cách thực hiện
+
+1. **Tạo Amazon RDS PostgreSQL `dev` và `prod`**
+   - Tạo 2 instance độc lập (`db-migration-cicd-dev-db` và `db-migration-cicd-prod-db`): engine PostgreSQL, `db.t3.micro`, Single-AZ, `20 GiB gp3`, `PubliclyAccessible=false`, gắn Security Group `db-migration-cicd-rds-sg`.
+   - Gắn đầy đủ tags `Project=db-migration-cicd`, `Owner=NguyenMinhHuan-24110220`, `Environment=dev|prod`.
+   - Cập nhật giá trị `host` thật (endpoint RDS) vào 2 secrets `db-migration-cicd/dev/db` và `db-migration-cicd/prod/db` trong AWS Secrets Manager.
+
+2. **Tạo EC2 `dev` và `prod` + cài môi trường chạy**
+   - Tạo 2 EC2 `t3.micro` (Amazon Linux 2023 hoặc Ubuntu), EBS `20 GiB gp3`, gắn **`LabInstanceProfile`** và `db-migration-cicd-ec2-sg`, gắn tags `Environment=dev` / `Environment=prod`.
+   - Cài đặt trên cả 2 máy: **AWS CodeDeploy Agent**, **Java Runtime (JRE)**, **Liquibase CLI**, **PostgreSQL JDBC Driver**, **Python 3 + Flask + psycopg2/psycopg**, `jq`.
+   - Xác nhận `systemctl is-active codedeploy-agent` trả về `active` và EC2 kết nối được tới RDS qua cổng `5432`.
+
+3. **Tạo cấu trúc source có thể đóng gói**
+
+   ```text
+   app/                        # Flask app nhẹ (/health, /items đọc/ghi RDS)
+   liquibase/
+     db.changelog-master.yaml  # Master changelog
+     changelogs/               # Các changesets bất biến (id, author, rollback tường minh)
+   scripts/
+     application_stop.sh       # Dừng Flask app cũ
+     before_install.sh         # Chuẩn bị thư mục & quyền thực thi
+     run_migration.sh          # Chạy ở AfterInstall: Secrets Manager -> liquibase tag -> update
+     start_app.sh              # Khởi động Flask app
+     validate_service.sh       # Gọi /health & /items xác nhận bảng mới hoạt động
+   appspec.yml                 # Đặc tả CodeDeploy tại thư mục gốc bundle
+   ```
+
+   - **Bảo mật bắt buộc:** `run_migration.sh` dùng `set -euo pipefail`, lấy secret qua `aws secretsmanager get-secret-value` bằng `LabInstanceProfile`, tạo file properties tạm với `chmod 600` và xóa ngay qua `trap ... EXIT`; không in mật khẩu ra stdout/log.
+   - Mọi changeset mới phải có block `rollback` tường minh và **không sửa lại** changeset đã chạy trên DB.
+
+4. **Tạo CodeDeploy Application & Deployment Groups**
+   - Tạo Application `db-migration-cicd-app` (Compute platform: `EC2/On-Premises`).
+   - Tạo 2 Deployment Groups `db-migration-cicd-dev-dg` và `db-migration-cicd-prod-dg`, Service Role là **`LabRole`**, target EC2 bằng 2 tag group (`Project=db-migration-cicd` và `Environment=dev|prod`), bật **Automatic Rollback** khi deployment thất bại.
+
+5. **Kiểm thử từng thành phần & quản trị chi phí cuối buổi**
+   - Đóng gói thử bundle lên S3 và tạo deployment test lên `dev-dg`, đối chiếu thứ tự lifecycle events và bảng `DATABASECHANGELOG` trên RDS `dev`.
+   - Cuối buổi làm việc: lưu log/ảnh chụp minh chứng rồi **Stop cả EC2 và RDS** (lưu ý RDS tự động start lại sau 7 ngày stop).
+
+## Đầu ra và tiêu chí hoàn thành
+
+- [ ] 2 RDS PostgreSQL `dev` & `prod` tách biệt, `rds-sg` chỉ mở port `5432` cho `ec2-sg`; Secrets Manager có endpoint thật.
+- [ ] 2 EC2 `dev` & `prod` cài CodeDeploy Agent (`active`), Liquibase CLI, Flask app và gắn `LabInstanceProfile`.
+- [ ] Repo có `app/`, `liquibase/`, `scripts/`, `appspec.yml` hoàn chỉnh, không chứa hardcode secrets.
+- [ ] Có Deployment ID thực tế trên `dev-dg` thành công với hook `AfterInstall` chạy migration trước `ApplicationStart` và `ValidateService` trả về HTTP `200`.
+- [ ] Worklog Tuần 2 đạt tối thiểu **8 giờ** thực tế và lưu ảnh bằng chứng vào `docs/bang-chung/`.
+
+## Worklog Tuần 2
+
+| Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit / Bằng chứng |
+|---|---|---|---:|---|
+| | Nguyễn Minh Huân | | | |
+
+## Tài liệu AWS & Liquibase chính thức
+
+- [AWS CodeDeploy AppSpec File Reference (EC2/On-Premises)](https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html)
+- [Liquibase `DATABASECHANGELOG` & `DATABASECHANGELOGLOCK`](https://docs.liquibase.com/concepts/tracking-tables/tracking-tables.html)
