@@ -4,11 +4,11 @@ Thiết kế sử dụng region `us-east-1` trên AWS Academy Learner Lab. Tuầ
 
 ## 1. Sơ đồ kiến trúc nền tảng Tuần 1 (Đã triển khai thực tế)
 
-![Sơ đồ nền tảng Tuần 1](kien-truc-tuan-1.png)
+![Sơ đồ nền tảng Tuần 1](kien-truc-tuan-1.jpg)
 
 ## 2. Luồng CodeDeploy Pre-Start Hook & Cơ chế Rollback (Thiết kế Tuần 2–4)
 
-![Luồng CodeDeploy Pre-Start Hook và Rollback](luong-hook-rollback.png)
+![Luồng CodeDeploy Pre-Start Hook và Rollback](luong-hook-rollback.jpg)
 
 Cơ chế kiểm soát cốt lõi:
 
