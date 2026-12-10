@@ -55,18 +55,31 @@ Hỗ trợ & Giám sát (Tuần 3): CloudWatch Logs (CodeDeploy + Liquibase + Ap
 
 ## Worklog Tuần 1
 
-> **Lưu ý trung thực học thuật:** Chỉ điền ngày (UTC+7), số giờ thực tế và link minh chứng/commit sau khi trực tiếp thực hành và kiểm chứng trên AWS Academy Learner Lab.
+> **Lưu ý trung thực học thuật:** Điền ngày (UTC+7) và số giờ thực tế vào cột **Số giờ** theo đúng thời gian bạn trực tiếp thực hiện (tối thiểu **8,00 giờ** trong tuần).
 
-| Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Minh chứng / Commit |
-|---|---|---|---:|---|
-| _[Tự điền]_ | Nguyễn Minh Huân | Đọc đề, phân tích yêu cầu đề tài, giới hạn AWS Learner Lab và chốt stack kỹ thuật (`us-east-1`, RDS PostgreSQL, Flask, CloudFormation, GitHub Actions) | _[Tự điền]_ | [docs/kien-truc.md](../docs/kien-truc.md) |
-| _[Tự điền]_ | Nguyễn Minh Huân | Thiết kế kiến trúc nền tảng Tuần 1, luồng CodeDeploy Pre-Start Hook (`AfterInstall`) & cơ chế Rollback | _[Tự điền]_ | [docs/kien-truc-tuan-1.drawio.png](../docs/kien-truc-tuan-1.drawio.png) · [docs/codedeploy-hook-rollback.drawio.png](../docs/codedeploy-hook-rollback.drawio.png) · [Link Draw.io](https://drive.google.com/drive/folders/1RTwpcS7xS6agBeY0gl56IOnM-9o_rSFI?usp=sharing) |
-| _[Tự điền]_ | Nguyễn Minh Huân | Chuẩn bị cấu trúc repo, viết script dựng nền tảng & script kiểm tra quyền Lab | _[Tự điền]_ | [dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) · [kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh) |
-| _[Tự điền]_ | Nguyễn Minh Huân | Chạy script trên AWS CloudShell (`us-east-1`), kiểm tra `LabRole`/`LabInstanceProfile`, Default VPC, SG, S3, Secrets Manager, chụp ảnh minh chứng & cập nhật baseline | _[Tự điền]_ | [docs/baseline-tuan-1.md](../docs/baseline-tuan-1.md) · `docs/bang-chung/` |
-| | **Tổng Tuần 1** | **Mục tiêu tối thiểu: ≥ 8,00 giờ** | _[Tự điền]_ | |
+### 1. Nhật ký theo ngày
 
-### Phần có AI hỗ trợ (Tuần 1)
-- Hỗ trợ hệ thống hóa tài liệu nghiên cứu dịch vụ, vẽ 2 sơ đồ kiến trúc/tuần tự và viết script tự động hóa `learner/dung-nen-tang-tuan-1.sh`, `learner/kiem-tra-tuan-1.sh`. Sinh viên trực tiếp rà soát, chạy trên AWS Academy Learner Lab, chụp ảnh kiểm chứng và giải trình tại buổi vấn đáp.
+| Ngày | Công việc | Số giờ | Minh chứng |
+|---|---|---:|---|
+| _[tự điền]_ | 1. Đọc đề, tìm hiểu yêu cầu CI/CD cho database schema với Liquibase và CodeDeploy Hooks, ghi lại các đầu ra cần hoàn thành. | _[tự điền]_ | [Nội dung Tuần 1](../work/Tuan-1.md) |
+| _[tự điền]_ | 2. Chia công việc theo 4 tuần, xác định mục tiêu và đầu việc của từng tuần. | _[tự điền]_ | [Tuần 1](../work/Tuan-1.md) · [Tuần 2](../work/Tuan-2.md) · [Tuần 3](../work/Tuan-3.md) · [Tuần 4](../work/Tuan-4.md) |
+| _[tự điền]_ | 3. Chốt stack kỹ thuật (`us-east-1`, RDS PostgreSQL `dev`/`prod`, Flask trên EC2 `t3.micro`, Liquibase, Secrets Manager, GitHub Actions, CloudFormation). | _[tự điền]_ | [Thiết kế kiến trúc](../docs/kien-truc.md) |
+| _[tự điền]_ | 4. Tìm hiểu quyền AWS Learner Lab (`LabRole`, `LabInstanceProfile`) và viết script dựng nền tảng + script kiểm tra read-only. | _[tự điền]_ | [Hướng dẫn Tuần 1](../guide/Tuan-1.md) · [dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) · [kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh) |
+| _[tự điền]_ | 5. Thiết kế kiến trúc nền tảng Tuần 1 và luồng CodeDeploy Pre-Start Hook (`AfterInstall`) + Rollback trên Draw.io, xuất ảnh PNG. | _[tự điền]_ | [Kiến trúc Tuần 1](../docs/kien-truc-tuan-1.drawio.png) · [Luồng Hook & Rollback](../docs/codedeploy-hook-rollback.drawio.png) · [Link Draw.io](https://drive.google.com/drive/folders/1RTwpcS7xS6agBeY0gl56IOnM-9o_rSFI?usp=sharing) |
+| _[tự điền]_ | 6. Sắp xếp repo GitHub theo cấu trúc `work/`, `guide/`, `docs/`, `learner/` và cập nhật `README.md`. | _[tự điền]_ | [README](../README.md) · [Repo GitHub](https://github.com/nminhHuan/Database_Migration_CI-CD) |
+| _[tự điền]_ | 7. Chạy script trên CloudShell (`us-east-1`): xác minh `LabRole`/`LabInstanceProfile`, Default VPC, tạo `ec2-sg` & `rds-sg` (chỉ mở TCP `5432` từ `ec2-sg`). | _[tự điền]_ | [Caller Identity & LabRole](../docs/bang-chung/01-caller-identity-labrole.png) · [VPC & Security Groups](../docs/bang-chung/02-vpc-security-groups.png) |
+| _[tự điền]_ | 8. Tạo S3 artifact bucket (Block Public Access, Versioning, AES-256), khởi tạo 2 secrets `dev/db` & `prod/db` trên Secrets Manager, gắn tags và ghi baseline + dự toán chi phí. | _[tự điền]_ | [S3 Versioning](../docs/bang-chung/03a-s3-versioning.png) · [S3 Public Access](../docs/bang-chung/03b-s3-block-public-access.png) · [Secrets Manager](../docs/bang-chung/04-secrets-manager.png) · [Tags](../docs/bang-chung/05-resource-tags.png) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
+| | **Tổng** | **_[tự điền ≥ 8,00]_** | |
+
+### 2. Kết quả đạt được
+
+- Xác định đầy đủ yêu cầu đề tài, giới hạn AWS Academy Learner Lab và chia kế hoạch chi tiết 4 tuần (`work/Tuan-1.md`..`Tuan-4.md`).
+- Tự vẽ và xuất 2 sơ đồ Draw.io: kiến trúc nền tảng Tuần 1 và luồng CodeDeploy Pre-Start Hook (`AfterInstall` chạy Liquibase trước `ApplicationStart`) + Rollback.
+- Dựng thành công nền tảng Tuần 1 tại `us-east-1` (Account `975050232778`): Default VPC (`vpc-0953c350b7629d658`), `db-migration-cicd-ec2-sg` (`sg-0e6839eef8eaa8ec1`), `db-migration-cicd-rds-sg` (`sg-0ba3fcf18c7851220` chỉ mở `5432` từ `ec2-sg`), S3 bucket `db-migration-cicd-artifacts-975050232778-us-east-1` và 2 secrets `db-migration-cicd/dev/db`, `db-migration-cicd/prod/db`.
+- Xác minh quyền đọc `RDS`, `CodeDeploy`, `CloudFormation`, `Secrets Manager` và `LabRole` Trust Policy bằng `learner/kiem-tra-tuan-1.sh`; lưu đủ 6 ảnh minh chứng và dự toán chi phí trong `docs/baseline-tuan-1.md`.
+
+### 3. Phần có AI hỗ trợ (Tuần 1)
+- Hỗ trợ tổng hợp tài liệu nghiên cứu dịch vụ, chuẩn hóa cấu trúc Markdown và viết script tự động hóa `learner/dung-nen-tang-tuan-1.sh`, `learner/kiem-tra-tuan-1.sh`. Sinh viên trực tiếp vẽ sơ đồ trên Draw.io, chạy kiểm chứng trên AWS Academy Learner Lab, chụp ảnh minh chứng và nắm vững để giải trình tại buổi vấn đáp.
 
 ### Kế hoạch Tuần 2
 1. Tạo 2 RDS PostgreSQL (`dev` và `prod`) và cập nhật endpoint thật vào Secrets Manager.
