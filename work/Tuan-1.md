@@ -50,7 +50,7 @@ Hỗ trợ & Giám sát (Tuần 3): CloudWatch Logs (CodeDeploy + Liquibase + Ap
 
 - [x] Chốt lựa chọn kỹ thuật, cấu trúc repo theo chuẩn và sơ đồ kiến trúc + luồng hook/rollback trong [docs/kien-truc.md](../docs/kien-truc.md).
 - [x] Có script dựng nền tảng [learner/dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) và script kiểm tra [learner/kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh).
-- [ ] Chạy thực tế trên AWS Learner Lab (`us-east-1`), điền [docs/baseline-tuan-1.md](../docs/baseline-tuan-1.md) và lưu 5 ảnh bằng chứng trong `docs/bang-chung/`.
+- [x] Chạy thực tế trên AWS Learner Lab (`us-east-1`), điền [docs/baseline-tuan-1.md](../docs/baseline-tuan-1.md) và lưu 6 ảnh bằng chứng trong `docs/bang-chung/`.
 - [ ] Hoàn tất Worklog Tuần 1 ghi rõ công việc và số giờ thực tế (tối thiểu **8 giờ** trong tuần).
 
 ## Worklog Tuần 1

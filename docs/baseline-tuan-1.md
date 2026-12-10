@@ -3,16 +3,18 @@
 - **Dự án:** `db-migration-cicd` — **Owner:** `NguyenMinhHuan-24110220`
 - **Đề tài:** CI/CD for Database Changes with Liquibase and CodeDeploy Hooks (GVHD: Huỳnh Xuân Phụng)
 - **Region:** `us-east-1` (N. Virginia)
-- **Trạng thái thực thi:** _[Chờ chạy `learner/dung-nen-tang-tuan-1.sh` và `learner/kiem-tra-tuan-1.sh` trên AWS CloudShell — điền Account ID (4 số cuối) và thời gian kiểm tra thực tế sau khi chạy]_
+- **Account ID (4 số cuối):** `...2778` (`975050232778`)
+- **Thời gian thực thi:** `2026-12-10 14:16:03 – 14:18:02 UTC` (`21:16 – 21:18 UTC+7`)
+- **Trạng thái thực thi:** Đã chạy `learner/dung-nen-tang-tuan-1.sh` và `learner/kiem-tra-tuan-1.sh` thành công trên AWS CloudShell (`us-east-1`, `2026-12-10T14:19:20+00:00`).
 
-## 1. Tài nguyên nền tảng Tuần 1 (Điền theo kết quả thực tế)
+## 1. Tài nguyên nền tảng Tuần 1 (Đã tạo thực tế)
 
 | Tài nguyên | Tên / ID thực tế | Cấu hình đã xác minh |
 |---|---|---|
-| Default VPC (`us-east-1`) | _[Chờ điền `vpc-...`]_ | Default VPC của Learner Lab, danh sách Subnets ở các AZ |
-| Security Group EC2 | `db-migration-cicd-ec2-sg` / _[`sg-...`]_ | Tag `Project=db-migration-cicd`, `Owner=NguyenMinhHuan-24110220`, `Environment=shared` |
-| Security Group RDS | `db-migration-cicd-rds-sg` / _[`sg-...`]_ | Inbound chỉ cho TCP `5432` từ `ec2-sg` (không có `0.0.0.0/0`) |
-| S3 Artifact Bucket | `db-migration-cicd-artifacts-<ACCOUNT>-us-east-1` | Block Public Access (4 cờ), Versioning Enabled, SSE-S3 (`AES256`) |
+| Default VPC (`us-east-1`) | `vpc-0953c350b7629d658` | Default VPC của Learner Lab, 6 Subnets (`us-east-1a`..`1f`) |
+| Security Group EC2 | `db-migration-cicd-ec2-sg` / `sg-0e6839eef8eaa8ec1` | Inbound đóng; Tag `Project=db-migration-cicd`, `Owner=NguyenMinhHuan-24110220`, `Environment=shared` |
+| Security Group RDS | `db-migration-cicd-rds-sg` / `sg-0ba3fcf18c7851220` | Rule `sgr-0d12d32ee514c5358`: Inbound chỉ cho TCP `5432` từ `sg-0e6839eef8eaa8ec1` (không có `0.0.0.0/0`) |
+| S3 Artifact Bucket | `db-migration-cicd-artifacts-975050232778-us-east-1` | Block Public Access (4 cờ), Versioning Enabled, SSE-S3 (`AES256`), Tags chuẩn |
 | Secret Dev | `db-migration-cicd/dev/db` | Mật khẩu sinh ngẫu nhiên tại runtime; `host` tạm `PENDING_RDS_DEV_ENDPOINT` |
 | Secret Prod | `db-migration-cicd/prod/db` | Mật khẩu sinh ngẫu nhiên tại runtime; `host` tạm `PENDING_RDS_PROD_ENDPOINT` |
 
@@ -22,23 +24,23 @@
 
 | Hạng mục | Quyền cần thiết | Kết quả kiểm tra thực tế |
 |---|---|---|
-| `LabRole` & `LabInstanceProfile` | Đọc & gắn cho CodeDeploy / EC2 (không tạo IAM mới) | _[Chờ chạy kiểm tra]_ |
-| VPC, Security Groups, EC2 | Tạo & gắn `LabInstanceProfile`, tags chuẩn | _[Chờ chạy kiểm tra]_ |
-| Amazon S3 | Tạo bucket private, bật Versioning & SSE-S3 | _[Chờ chạy kiểm tra]_ |
-| AWS Secrets Manager | Tạo secret & gọi `GetSecretValue` từ EC2 | _[Chờ chạy kiểm tra]_ |
-| AWS CodeDeploy | Tạo Application & Deployment Groups dùng `LabRole` | _[Chờ chạy kiểm tra]_ |
-| Amazon RDS PostgreSQL | Tạo `db.t3.micro` Single-AZ trong Tuần 2 | _[Chờ chạy kiểm tra]_ |
-| AWS CloudFormation | Validate & triển khai stack IaC ở Tuần 3 | _[Chờ chạy kiểm tra]_ |
+| `LabRole` & `LabInstanceProfile` | Đọc & gắn cho CodeDeploy / EC2 (không tạo IAM mới) | Đã xác minh (`arn:aws:iam::975050232778:role/LabRole`, `instance-profile/LabInstanceProfile`) |
+| VPC, Security Groups, EC2 | Tạo & gắn `LabInstanceProfile`, tags chuẩn | Default VPC & 2 SG đã tạo thành công |
+| Amazon S3 | Tạo bucket private, bật Versioning & SSE-S3 | Đã tạo & cấu hình thành công |
+| AWS Secrets Manager | Tạo secret & gọi `GetSecretValue` từ EC2 | Đã tạo 2 secrets `dev/db`, `prod/db` thành công |
+| AWS CodeDeploy | Tạo Application & Deployment Groups dùng `LabRole` | Đã xác minh quyền đọc (`list-applications` OK) và `LabRole` Trust Policy có `codedeploy.amazonaws.com` |
+| Amazon RDS PostgreSQL | Tạo `db.t3.micro` Single-AZ trong Tuần 2 | Đã xác minh quyền đọc (`describe-db-instances` OK) và `LabRole` Trust Policy có `rds.amazonaws.com` |
+| AWS CloudFormation | Validate & triển khai stack IaC ở Tuần 3 | Đã xác minh quyền đọc (`list-stacks` OK) và `LabRole` Trust Policy có `cloudformation.amazonaws.com` |
 
 ## 3. Bằng chứng AWS Tuần 1
 
 Lưu ảnh chụp vào [docs/bang-chung/](bang-chung/README.md) (hiển thị rõ Account ID, `us-east-1` và thời gian; không lộ credentials/mật khẩu):
 
-- [ ] `bang-chung/01-caller-identity-labrole.png` — Output `aws sts get-caller-identity`, `LabRole`, `LabInstanceProfile`
-- [ ] `bang-chung/02-vpc-security-groups.png` — Default VPC, `ec2-sg` và rule TCP `5432` trên `rds-sg`
-- [ ] `bang-chung/03-s3-artifact-bucket.png` — S3 bucket bật Versioning, Block Public Access & Tags
-- [ ] `bang-chung/04-secrets-manager.png` — Danh sách 2 secrets `dev/db` & `prod/db` (chỉ metadata, không mở secret value)
-- [ ] `bang-chung/05-resource-tags.png` — Tổng hợp tài nguyên gắn đủ tag `Project` & `Owner`
+- [x] [bang-chung/01-caller-identity-labrole.png](bang-chung/01-caller-identity-labrole.png) — Output `aws sts get-caller-identity`, `LabRole`, `LabInstanceProfile`
+- [x] [bang-chung/02-vpc-security-groups.jpg](bang-chung/02-vpc-security-groups.jpg) — Default VPC, `ec2-sg` và rule TCP `5432` trên `rds-sg`
+- [x] [bang-chung/03a-s3-versioning.jpg](bang-chung/03a-s3-versioning.jpg) · [bang-chung/03b-s3-block-public-access.jpg](bang-chung/03b-s3-block-public-access.jpg) — S3 bucket bật Versioning, Block Public Access & Tags
+- [x] [bang-chung/04-secrets-manager.png](bang-chung/04-secrets-manager.png) — Danh sách 2 secrets `dev/db` & `prod/db` (chỉ metadata, không mở secret value)
+- [x] [bang-chung/05-resource-tags.png](bang-chung/05-resource-tags.png) — Tổng hợp tài nguyên gắn đủ tag `Project` & `Owner`
 
 ## 4. Dự toán chi phí tham chiếu (Region `us-east-1`)
 
