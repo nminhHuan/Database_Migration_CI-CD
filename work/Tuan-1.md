@@ -60,7 +60,7 @@ Hỗ trợ & Giám sát (Tuần 3): CloudWatch Logs (CodeDeploy + Liquibase + Ap
 | Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Minh chứng / Commit |
 |---|---|---|---:|---|
 | _[Tự điền]_ | Nguyễn Minh Huân | Đọc đề, phân tích yêu cầu đề tài, giới hạn AWS Learner Lab và chốt stack kỹ thuật (`us-east-1`, RDS PostgreSQL, Flask, CloudFormation, GitHub Actions) | _[Tự điền]_ | [docs/kien-truc.md](../docs/kien-truc.md) |
-| _[Tự điền]_ | Nguyễn Minh Huân | Thiết kế kiến trúc tổng thể, luồng CodeDeploy Pre-Start Hook (`AfterInstall`) & cơ chế Rollback, dựng 2 sơ đồ | _[Tự điền]_ | [docs/kien-truc-tong-the.png](../docs/kien-truc-tong-the.png) · [docs/luong-hook-rollback.png](../docs/luong-hook-rollback.png) |
+| _[Tự điền]_ | Nguyễn Minh Huân | Thiết kế kiến trúc nền tảng Tuần 1, luồng CodeDeploy Pre-Start Hook (`AfterInstall`) & cơ chế Rollback | _[Tự điền]_ | [docs/kien-truc-tuan-1.png](../docs/kien-truc-tuan-1.png) · [docs/luong-hook-rollback.png](../docs/luong-hook-rollback.png) |
 | _[Tự điền]_ | Nguyễn Minh Huân | Chuẩn bị cấu trúc repo, viết script dựng nền tảng & script kiểm tra quyền Lab | _[Tự điền]_ | [dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) · [kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh) |
 | _[Tự điền]_ | Nguyễn Minh Huân | Chạy script trên AWS CloudShell (`us-east-1`), kiểm tra `LabRole`/`LabInstanceProfile`, Default VPC, SG, S3, Secrets Manager, chụp ảnh minh chứng & cập nhật baseline | _[Tự điền]_ | [docs/baseline-tuan-1.md](../docs/baseline-tuan-1.md) · `docs/bang-chung/` |
 | | **Tổng Tuần 1** | **Mục tiêu tối thiểu: ≥ 8,00 giờ** | _[Tự điền]_ | |

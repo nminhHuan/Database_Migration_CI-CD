@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Kiểm tra quyền Learner Lab & đối chiếu tài nguyên Tuần 1 (Read-only)
-# Project : db-migration-cicd
-# Region  : us-east-1
-# ==============================================================================
+
 set -u
 
 region="us-east-1"

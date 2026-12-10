@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
-# ==============================================================================
-# Week 1 Foundation Setup Script (AWS Academy Learner Lab - us-east-1)
-# Project : db-migration-cicd
-# Owner   : NguyenMinhHuan-24110220
-# Mục đích:
-#   1. Xác minh danh tính AWS & kiểm tra LabRole / LabInstanceProfile (KHÔNG tạo IAM mới)
-#   2. Kiểm tra Default VPC & Subnets tại us-east-1
-#   3. Tạo 2 Security Groups tách biệt: ec2-sg và rds-sg (5432 chỉ từ ec2-sg)
-#   4. Tạo S3 Artifact Bucket (Versioning + Encryption + Block Public Access + Tags)
-#   5. Tạo khung Secrets Manager cho dev & prod (mật khẩu sinh ngẫu nhiên tại runtime)
-# ==============================================================================
+
 set -euo pipefail
 
 export AWS_DEFAULT_REGION="us-east-1"
@@ -17,8 +7,6 @@ REGION="us-east-1"
 PROJECT_TAG="db-migration-cicd"
 OWNER_TAG="NguyenMinhHuan-24110220"
 
-# Tùy chọn: truyền CIDR IP của bạn nếu muốn mở cổng SSH/HTTP test từ máy cá nhân, ví dụ:
-#   ADMIN_CIDR="203.0.113.10/32" bash scripts/aws/week1_foundation.sh
 ADMIN_CIDR="${ADMIN_CIDR:-}"
 
 TMP_DIR="$(mktemp -d)"
