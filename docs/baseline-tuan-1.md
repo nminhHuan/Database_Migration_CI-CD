@@ -37,8 +37,8 @@
 Lưu ảnh chụp vào [docs/bang-chung/](bang-chung/README.md) (hiển thị rõ Account ID, `us-east-1` và thời gian; không lộ credentials/mật khẩu):
 
 - [x] [bang-chung/01-caller-identity-labrole.png](bang-chung/01-caller-identity-labrole.png) — Output `aws sts get-caller-identity`, `LabRole`, `LabInstanceProfile`
-- [x] [bang-chung/02-vpc-security-groups.jpg](bang-chung/02-vpc-security-groups.jpg) — Default VPC, `ec2-sg` và rule TCP `5432` trên `rds-sg`
-- [x] [bang-chung/03a-s3-versioning.jpg](bang-chung/03a-s3-versioning.jpg) · [bang-chung/03b-s3-block-public-access.jpg](bang-chung/03b-s3-block-public-access.jpg) — S3 bucket bật Versioning, Block Public Access & Tags
+- [x] [bang-chung/02-vpc-security-groups.png](bang-chung/02-vpc-security-groups.png) — Default VPC, `ec2-sg` và rule TCP `5432` trên `rds-sg`
+- [x] [bang-chung/03a-s3-versioning.png](bang-chung/03a-s3-versioning.png) · [bang-chung/03b-s3-block-public-access.png](bang-chung/03b-s3-block-public-access.png) — S3 bucket bật Versioning, Block Public Access & Tags
 - [x] [bang-chung/04-secrets-manager.png](bang-chung/04-secrets-manager.png) — Danh sách 2 secrets `dev/db` & `prod/db` (chỉ metadata, không mở secret value)
 - [x] [bang-chung/05-resource-tags.png](bang-chung/05-resource-tags.png) — Tổng hợp tài nguyên gắn đủ tag `Project` & `Owner`
 
