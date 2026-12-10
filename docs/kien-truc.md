@@ -2,6 +2,10 @@
 
 Thiết kế sử dụng region `us-east-1` trên AWS Academy Learner Lab. Tuần 1 dựng nền tảng Default VPC, Security Groups (`ec2-sg`, `rds-sg`), S3 artifact bucket và khung AWS Secrets Manager cho `dev`/`prod`. Các thành phần RDS, EC2 + CodeDeploy Agent + Liquibase, GitHub Actions, CloudWatch và CloudFormation được triển khai tiếp ở Tuần 2–3.
 
+## 0. Sơ đồ nền tảng Tuần 1 (Đã triển khai thực tế)
+
+![Sơ đồ nền tảng Tuần 1](kien-truc-tuan-1.png)
+
 ## 1. Sơ đồ kiến trúc tổng thể trên AWS
 
 ![Sơ đồ kiến trúc tổng thể](kien-truc-tong-the.png)
