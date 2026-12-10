@@ -42,6 +42,7 @@ Cơ chế kiểm soát cốt lõi:
 
 ## Tài liệu tham khảo
 
+- [Thư mục Draw.io sơ đồ kiến trúc](https://drive.google.com/drive/folders/1RTwpcS7xS6agBeY0gl56IOnM-9o_rSFI?usp=sharing)
 - [AWS CodeDeploy AppSpec `hooks` cho EC2](https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html)
 - [Liquibase Rollback Workflows & `tag`](https://docs.liquibase.com/workflows/liquibase-community/rolling-back-changesets.html)
 - [AWS Secrets Manager Best Practices](https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html)
