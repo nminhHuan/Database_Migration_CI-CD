@@ -51,7 +51,7 @@ Hỗ trợ & Giám sát (Tuần 3): CloudWatch Logs (CodeDeploy + Liquibase + Ap
 - [x] Chốt lựa chọn kỹ thuật, cấu trúc repo theo chuẩn và sơ đồ kiến trúc + luồng hook/rollback trong [docs/kien-truc.md](../docs/kien-truc.md).
 - [x] Có script dựng nền tảng [learner/dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) và script kiểm tra [learner/kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh).
 - [x] Chạy thực tế trên AWS Learner Lab (`us-east-1`), điền [docs/baseline-tuan-1.md](../docs/baseline-tuan-1.md) và lưu 6 ảnh bằng chứng trong `docs/bang-chung/`.
-- [ ] Hoàn tất Worklog Tuần 1 ghi rõ công việc và số giờ thực tế (tối thiểu **8 giờ** trong tuần).
+- [x] Hoàn tất Worklog Tuần 1 ghi rõ công việc và số giờ thực tế (tối thiểu **8 giờ** trong tuần).
 
 ## Worklog Tuần 1
 
@@ -61,15 +61,15 @@ Hỗ trợ & Giám sát (Tuần 3): CloudWatch Logs (CodeDeploy + Liquibase + Ap
 
 | Ngày | Công việc | Số giờ | Minh chứng |
 |---|---|---:|---|
-| 06/12/2026 | 1. Đọc đề, tìm hiểu yêu cầu CI/CD cho database schema với Liquibase và CodeDeploy Hooks, ghi lại các đầu ra cần hoàn thành. | 40p | [Nội dung Tuần 1](../work/Tuan-1.md) |
-| _06/12/2026_ | 2. Chia công việc theo 4 tuần, xác định mục tiêu và đầu việc của từng tuần. | 30p | [Tuần 1](../work/Tuan-1.md) · [Tuần 2](../work/Tuan-2.md) · [Tuần 3](../work/Tuan-3.md) · [Tuần 4](../work/Tuan-4.md) |
-| 07/12/2026 | 3. Chốt stack kỹ thuật (`us-east-1`, RDS PostgreSQL `dev`/`prod`, Flask trên EC2 `t3.micro`, Liquibase, Secrets Manager, GitHub Actions, CloudFormation). | 40p | [Thiết kế kiến trúc](../docs/kien-truc.md) |
-| 08/12/2026 | 4. Tìm hiểu quyền AWS Learner Lab (`LabRole`, `LabInstanceProfile`) và viết script dựng nền tảng + script kiểm tra read-only. | _[tự điền]_ | [Hướng dẫn Tuần 1](../guide/Tuan-1.md) · [dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) · [kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh) |
-| _[tự điền]_ | 5. Thiết kế kiến trúc nền tảng Tuần 1 và luồng CodeDeploy Pre-Start Hook (`AfterInstall`) + Rollback trên Draw.io, xuất ảnh PNG. | _[tự điền]_ | [Kiến trúc Tuần 1](../docs/kien-truc-tuan-1.drawio.png) · [Luồng Hook & Rollback](../docs/codedeploy-hook-rollback.drawio.png) · [Link Draw.io](https://drive.google.com/drive/folders/1RTwpcS7xS6agBeY0gl56IOnM-9o_rSFI?usp=sharing) |
-|  | 6. Sắp xếp repo GitHub theo cấu trúc `work/`, `guide/`, `docs/`, `learner/` và cập nhật `README.md`. | _[tự điền]_ | [README](../README.md) · [Repo GitHub](https://github.com/nminhHuan/Database_Migration_CI-CD) |
-| _[tự điền]_ | 7. Chạy script trên CloudShell (`us-east-1`): xác minh `LabRole`/`LabInstanceProfile`, Default VPC, tạo `ec2-sg` & `rds-sg` (chỉ mở TCP `5432` từ `ec2-sg`). | _[tự điền]_ | [Caller Identity & LabRole](../docs/bang-chung/01-caller-identity-labrole.png) · [VPC & Security Groups](../docs/bang-chung/02-vpc-security-groups.png) |
-| _[tự điền]_ | 8. Tạo S3 artifact bucket (Block Public Access, Versioning, AES-256), khởi tạo 2 secrets `dev/db` & `prod/db` trên Secrets Manager, gắn tags và ghi baseline + dự toán chi phí. | _[tự điền]_ | [S3 Versioning](../docs/bang-chung/03a-s3-versioning.png) · [S3 Public Access](../docs/bang-chung/03b-s3-block-public-access.png) · [Secrets Manager](../docs/bang-chung/04-secrets-manager.png) · [Tags](../docs/bang-chung/05-resource-tags.png) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
-| | **Tổng** | **_[tự điền ≥ 8,00]_** | |
+| 06/12/2026 | 1. Đọc đề, tìm hiểu yêu cầu CI/CD cho database schema với Liquibase và CodeDeploy Hooks, ghi lại các đầu ra cần hoàn thành. | 0h40 | [Nội dung Tuần 1](../work/Tuan-1.md) |
+| 06/12/2026 | 2. Chia công việc theo 4 tuần, xác định mục tiêu và đầu việc của từng tuần. | 0h30 | [Tuần 1](../work/Tuan-1.md) · [Tuần 2](../work/Tuan-2.md) · [Tuần 3](../work/Tuan-3.md) · [Tuần 4](../work/Tuan-4.md) |
+| 07/12/2026 | 3. Chốt stack kỹ thuật (`us-east-1`, RDS PostgreSQL `dev`/`prod`, Flask trên EC2 `t3.micro`, Liquibase, Secrets Manager, GitHub Actions, CloudFormation). | 0h40 | [Thiết kế kiến trúc](../docs/kien-truc.md) |
+| 08/12/2026 | 4. Tìm hiểu quyền AWS Learner Lab (`LabRole`, `LabInstanceProfile`) và viết script dựng nền tảng + script kiểm tra read-only. | 2h00 | [Hướng dẫn Tuần 1](../guide/Tuan-1.md) · [dung-nen-tang-tuan-1.sh](../learner/dung-nen-tang-tuan-1.sh) · [kiem-tra-tuan-1.sh](../learner/kiem-tra-tuan-1.sh) |
+| 09/12/2026 | 5. Thiết kế kiến trúc nền tảng Tuần 1 và luồng CodeDeploy Pre-Start Hook (`AfterInstall`) + Rollback trên Draw.io, xuất ảnh PNG. | 1h30 | [Kiến trúc Tuần 1](../docs/kien-truc-tuan-1.drawio.png) · [Luồng Hook & Rollback](../docs/codedeploy-hook-rollback.drawio.png) · [Link Draw.io](https://drive.google.com/drive/folders/1RTwpcS7xS6agBeY0gl56IOnM-9o_rSFI?usp=sharing) |
+| 09/12/2026 | 6. Sắp xếp repo GitHub theo cấu trúc `work/`, `guide/`, `docs/`, `learner/` và cập nhật `README.md`. | 0h45 | [README](../README.md) · [Repo GitHub](https://github.com/nminhHuan/Database_Migration_CI-CD) |
+| 10/12/2026 | 7. Chạy script trên CloudShell (`us-east-1`): xác minh `LabRole`/`LabInstanceProfile`, Default VPC, tạo `ec2-sg` & `rds-sg` (chỉ mở TCP `5432` từ `ec2-sg`). | 1h15 | [Caller Identity & LabRole](../docs/bang-chung/01-caller-identity-labrole.png) · [VPC & Security Groups](../docs/bang-chung/02-vpc-security-groups.png) |
+| 10/12/2026 | 8. Tạo S3 artifact bucket (Block Public Access, Versioning, AES-256), khởi tạo 2 secrets `dev/db` & `prod/db` trên Secrets Manager, gắn tags và ghi baseline + dự toán chi phí. | 1h00 | [S3 Versioning](../docs/bang-chung/03a-s3-versioning.png) · [S3 Public Access](../docs/bang-chung/03b-s3-block-public-access.png) · [Secrets Manager](../docs/bang-chung/04-secrets-manager.png) · [Tags](../docs/bang-chung/05-resource-tags.png) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
+| | **Tổng** | **8h20** | |
 
 ### 2. Kết quả đạt được
 
