@@ -1,0 +1,33 @@
+# Secrets & AWS credentials (TUYỆT ĐỐI KHÔNG COMMIT)
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+credentials
+aws-credentials*
+*secret*
+!scripts/aws/*
+!docs/*
+
+# Liquibase runtime files chứa thông tin kết nối thật
+liquibase/liquibase.properties
+*.tmp.properties
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Terraform (phòng hờ)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
