@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="codedeploy-hook" name="Hook va Rollback">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1654" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c4" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#cbd5e1;endArrow=none;endFill=1;startArrow=none;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="170" as="sourcePoint" />
+            <mxPoint x="150" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#cbd5e1;endArrow=none;endFill=1;startArrow=none;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="170" as="sourcePoint" />
+            <mxPoint x="440" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c6" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#cbd5e1;endArrow=none;endFill=1;startArrow=none;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="170" as="sourcePoint" />
+            <mxPoint x="790" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#cbd5e1;endArrow=none;endFill=1;startArrow=none;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1130" y="170" as="sourcePoint" />
+            <mxPoint x="1130" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#cbd5e1;endArrow=none;endFill=1;startArrow=none;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1430" y="170" as="sourcePoint" />
+            <mxPoint x="1430" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#16a34a;fillColor=#f8fafc;strokeWidth=1.5;fontColor=#16a34a;" value="&lt;b style=&#39;font-size:13px&#39;&gt;GitHub Actions&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="230" x="35" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#ea580c;fillColor=#f8fafc;strokeWidth=1.5;fontColor=#ea580c;" value="&lt;b style=&#39;font-size:13px&#39;&gt;S3 &amp;amp; CodeDeploy&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="230" x="325" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#2563eb;fillColor=#f8fafc;strokeWidth=1.5;fontColor=#2563eb;" value="&lt;b style=&#39;font-size:13px&#39;&gt;EC2 Hook Runner&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="230" x="675" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#dc2626;fillColor=#f8fafc;strokeWidth=1.5;fontColor=#dc2626;" value="&lt;b style=&#39;font-size:13px&#39;&gt;Secrets Manager&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="230" x="1015" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#7c3aed;fillColor=#f8fafc;strokeWidth=1.5;fontColor=#7c3aed;" value="&lt;b style=&#39;font-size:13px&#39;&gt;RDS PostgreSQL&lt;/b&gt;" vertex="1">
+          <mxGeometry height="58" width="230" x="1315" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;strokeColor=#16a34a;fillColor=#f0fdf4;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=20;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#16a34a;" value="NHÁNH A: Migration Thành Công (exit code = 0)" vertex="1">
+          <mxGeometry height="144" width="1245" x="300" y="576" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;strokeColor=#dc2626;fillColor=#fef2f2;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=20;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#dc2626;" value="NHÁNH B: Migration Thất Bại (exit code != 0)" vertex="1">
+          <mxGeometry height="119" width="1245" x="300" y="741" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#334155;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="220" as="sourcePoint" />
+            <mxPoint x="440" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#334155;fontStyle=1;" value="1. Upload .zip + create-deployment" vertex="1">
+          <mxGeometry height="20" width="450" x="70" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#ea580c;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="275" as="sourcePoint" />
+            <mxPoint x="790" y="275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#ea580c;fontStyle=1;" value="2. ApplicationStop: Dừng Flask app cũ" vertex="1">
+          <mxGeometry height="20" width="510" x="360" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#ea580c;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="330" as="sourcePoint" />
+            <mxPoint x="790" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#ea580c;fontStyle=1;" value="3. BeforeInstall: Chuẩn bị môi trường" vertex="1">
+          <mxGeometry height="20" width="510" x="360" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#2563eb;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="385" as="sourcePoint" />
+            <mxPoint x="790" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#2563eb;fontStyle=1;" value="4. AfterInstall: Chạy run_migration.sh (set -euo pipefail)" vertex="1">
+          <mxGeometry height="20" width="510" x="360" y="361" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#dc2626;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="440" as="sourcePoint" />
+            <mxPoint x="1130" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#dc2626;fontStyle=1;" value="5. GetSecretValue (qua LabInstanceProfile)" vertex="1">
+          <mxGeometry height="20" width="500" x="710" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#dc2626;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1130" y="490" as="sourcePoint" />
+            <mxPoint x="790" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#dc2626;fontStyle=1;" value="6. Trả về host, dbname, user, pass (chmod 600 + trap)" vertex="1">
+          <mxGeometry height="20" width="500" x="710" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#7c3aed;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="545" as="sourcePoint" />
+            <mxPoint x="1430" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#7c3aed;fontStyle=1;" value="7. liquibase tag (lưu mốc) + liquibase update" vertex="1">
+          <mxGeometry height="20" width="800" x="710" y="521" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="635" as="sourcePoint" />
+            <mxPoint x="790" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#16a34a;fontStyle=1;" value="8a. ApplicationStart: Khởi động Flask app mới" vertex="1">
+          <mxGeometry height="20" width="510" x="360" y="611" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="690" as="sourcePoint" />
+            <mxPoint x="1430" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#16a34a;fontStyle=1;" value="9a. ValidateService: Healthcheck truy vấn bảng mới -&gt; HTTP 200 (SUCCEEDED)" vertex="1">
+          <mxGeometry height="20" width="800" x="710" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#dc2626;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1430" y="800" as="sourcePoint" />
+            <mxPoint x="790" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#dc2626;fontStyle=1;" value="8b. Lỗi SQL / Lock / Checksum -&gt; AfterInstall FAIL" vertex="1">
+          <mxGeometry height="20" width="800" x="710" y="776" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" style="html=1;strokeWidth=2;strokeColor=#dc2626;endArrow=block;endFill=1;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="845" as="sourcePoint" />
+            <mxPoint x="440" y="845" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=11;fontColor=#dc2626;fontStyle=1;" value="9b. CHẶN ApplicationStart -&gt; FAILED &amp; Auto-Rollback" vertex="1">
+          <mxGeometry height="20" width="510" x="360" y="821" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
