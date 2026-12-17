@@ -64,6 +64,26 @@ Dựng hoàn chỉnh các thành phần lõi trên AWS Academy Learner Lab (`us-
 | 17/12/2026 | Nguyễn Minh Huân | Đóng gói bundle lên S3, chạy deployment test `d-SPZJR16FN` lên `dev-dg` (`Succeeded`), chụp minh chứng, Stop EC2/RDS & hoàn thiện báo cáo Tuần 2. | 1h40 | `8a2b5d5` · [09-codedeploy-dev-succeeded.png](../docs/bang-chung/09-codedeploy-dev-succeeded.png) |
 | | | **Tổng** | **8h10** | |
 
+### 2. Kết quả đạt được
+
+- Tạo thành công 2 RDS PostgreSQL độc lập (`db-migration-cicd-dev-db` và `db-migration-cicd-prod-db`, `db.t3.micro`, Single-AZ, `20 GiB gp3`) và cập nhật endpoint thật vào Secrets Manager (`db-migration-cicd/dev/db`, `db-migration-cicd/prod/db`).
+- Tạo 2 EC2 `t3.micro` (`db-migration-cicd-dev-ec2` và `db-migration-cicd-prod-ec2`) gắn `LabInstanceProfile`, cài sẵn CodeDeploy Agent, Java 17, Liquibase CLI, PostgreSQL JDBC Driver và Python/Flask.
+- Hoàn thiện bộ code triển khai gồm `app/` (Flask `/health`, `/items`), `liquibase/` (`db.changelog-master.yaml` và changeset `001-create-items-table.yaml` có `rollback` tường minh), `appspec.yml` và 5 hook scripts trong `scripts/` (không hardcode secrets).
+- Tạo CodeDeploy Application `db-migration-cicd-app` và 2 Deployment Groups (`dev-dg`, `prod-dg`) dùng `LabRole`; chạy deployment `d-SPZJR16FN` lên `dev-dg` đạt **`Succeeded`** (`AfterInstall` chạy Liquibase trước `ApplicationStart` và `ValidateService` trả HTTP `200`).
+- Lưu đủ 4 ảnh minh chứng Tuần 2 (`06-rds-dev-prod.png`..`09-codedeploy-dev-succeeded.png`) trong `docs/bang-chung/` và Stop toàn bộ EC2/RDS cuối buổi để tối ưu chi phí.
+
+### 3. Phần có AI hỗ trợ (Tuần 2)
+
+- **Công cụ AI:** Antigravity (Gemini).
+- **Mức độ sử dụng:** Hỗ trợ viết khung code mẫu (`app/`, `liquibase/`, `scripts/`, `appspec.yml`), soạn hướng dẫn `guide/Tuan-2.md` và rà soát lệnh AWS CLI. Sinh viên trực tiếp chạy triển khai trên AWS Academy Learner Lab, kiểm chứng kết quả deployment (`d-SPZJR16FN`), chụp ảnh minh chứng và nắm vững cơ chế hoạt động từng hook để giải trình khi vấn đáp.
+
+### Kế hoạch Tuần 3
+
+1. Tích hợp GitHub Actions tự động đóng gói bundle lên S3 và kích hoạt CodeDeploy khi có thay đổi.
+2. Cấu hình CloudWatch Logs thu thập log CodeDeploy, Liquibase và Flask app.
+3. Đóng gói hạ tầng bằng CloudFormation (IaC) tương thích `LabRole`/`LabInstanceProfile`.
+4. Kiểm thử luồng triển khai end-to-end từ GitHub qua `dev` lên `prod`. Xem chi tiết tại [work/Tuan-3.md](Tuan-3.md).
+
 ## Tài liệu AWS & Liquibase chính thức
 
 - [AWS CodeDeploy AppSpec File Reference (EC2/On-Premises)](https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file.html)
