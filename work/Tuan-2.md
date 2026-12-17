@@ -4,7 +4,7 @@
 
 Dựng hoàn chỉnh các thành phần lõi trên AWS Academy Learner Lab (`us-east-1`): hai database **RDS PostgreSQL (`dev` & `prod`)**, hai máy **EC2 (`dev` & `prod`)** cài sẵn CodeDeploy Agent + Liquibase CLI + Flask app mẫu, **`appspec.yml` + hook scripts** đảm bảo chạy migration **trước** `ApplicationStart`, và kiểm thử triển khai thành công qua AWS CodeDeploy dùng `LabRole`.
 
-**Trạng thái:** kế hoạch, chưa triển khai thực tế trên AWS. Chỉ cập nhật worklog và bằng chứng khi có kết quả chạy thật (Deployment ID, RDS endpoint, log Liquibase).
+**Trạng thái:** Đã hoàn thành triển khai lõi trên AWS Academy Learner Lab (`us-east-1`), Deployment ID `d-SPZJR16FN` (`Succeeded`).
 
 ## Công việc và cách thực hiện
 
@@ -47,17 +47,27 @@ Dựng hoàn chỉnh các thành phần lõi trên AWS Academy Learner Lab (`us-
 
 ## Đầu ra và tiêu chí hoàn thành
 
-- [ ] 2 RDS PostgreSQL `dev` & `prod` tách biệt, `rds-sg` chỉ mở port `5432` cho `ec2-sg`; Secrets Manager có endpoint thật.
-- [ ] 2 EC2 `dev` & `prod` cài CodeDeploy Agent (`active`), Liquibase CLI, Flask app và gắn `LabInstanceProfile`.
-- [ ] Repo có `app/`, `liquibase/`, `scripts/`, `appspec.yml` hoàn chỉnh, không chứa hardcode secrets.
-- [ ] Có Deployment ID thực tế trên `dev-dg` thành công với hook `AfterInstall` chạy migration trước `ApplicationStart` và `ValidateService` trả về HTTP `200`.
-- [ ] Worklog Tuần 2 đạt tối thiểu **8 giờ** thực tế và lưu ảnh bằng chứng vào `docs/bang-chung/`.
+- [x] 2 RDS PostgreSQL `dev` & `prod` tách biệt, `rds-sg` chỉ mở port `5432` cho `ec2-sg`; Secrets Manager có endpoint thật.
+- [x] 2 EC2 `dev` & `prod` cài CodeDeploy Agent (`active`), Liquibase CLI, Flask app và gắn `LabInstanceProfile`.
+- [x] Repo có `app/`, `liquibase/`, `scripts/`, `appspec.yml` hoàn chỉnh, không chứa hardcode secrets.
+- [x] Có Deployment ID thực tế (`d-SPZJR16FN`) trên `dev-dg` thành công với hook `AfterInstall` chạy migration trước `ApplicationStart` và `ValidateService` trả về HTTP `200`.
+- [x] Worklog Tuần 2 đạt tối thiểu **8 giờ** thực tế và lưu ảnh bằng chứng vào `docs/bang-chung/`.
 
 ## Worklog Tuần 2
 
 | Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit / Bằng chứng |
 |---|---|---|---:|---|
-| | Nguyễn Minh Huân | | | |
+| 15/12/2026 | Nguyễn Minh Huân | Đưa 2 file `.drawio` gốc vào `docs/`, cập nhật link trong `work/Tuan-1.md` theo nhận xét GVHD. | 0h40 | [work/Tuan-1.md](Tuan-1.md) · [docs/](../docs/) |
+| 15/12/2026 | Nguyễn Minh Huân | Viết Flask app (`app/`), Liquibase changelogs (`liquibase/`), `appspec.yml` & hook scripts (`scripts/`), tạo `guide/Tuan-2.md`. | 2h30 | `d6b23d6` · [appspec.yml](../appspec.yml) · [guide/Tuan-2.md](../guide/Tuan-2.md) |
+| 15/12/2026 | Nguyễn Minh Huân | Tạo 2 RDS PostgreSQL (`dev` & `prod`), cập nhật endpoint thật vào Secrets Manager, chụp minh chứng & Stop RDS. | 2h00 | `4179494` · [06-rds-dev-prod.png](../docs/bang-chung/06-rds-dev-prod.png) · [07-secrets-updated.png](../docs/bang-chung/07-secrets-updated.png) |
+| 17/12/2026 | Nguyễn Minh Huân | Tạo 2 EC2 `t3.micro` (`dev` & `prod`) cài CodeDeploy Agent, Java 17, Liquibase CLI, JDBC, Python/Flask; tạo CodeDeploy App & Deployment Groups (`dev-dg`, `prod-dg`). | 1h45 | [08-ec2-dev-prod.png](../docs/bang-chung/08-ec2-dev-prod.png) |
+| 17/12/2026 | Nguyễn Minh Huân | Đóng gói bundle lên S3, chạy deployment test `d-SPZJR16FN` lên `dev-dg` (`Succeeded`), chụp minh chứng, Stop EC2/RDS & hoàn thiện báo cáo Tuần 2. | 1h15 | `8a2b5d5` · [09-codedeploy-dev-succeeded.png](../docs/bang-chung/09-codedeploy-dev-succeeded.png) |
+| | | **Tổng** | **8h10** | |
+
+### Khai báo công cụ AI đã dùng (Tuần 2)
+
+- **Công cụ AI:** Antigravity (Gemini)
+- **Mức độ sử dụng:** Hỗ trợ viết khung code mẫu (`app/`, `liquibase/`, `scripts/`, `appspec.yml`), soạn hướng dẫn `guide/Tuan-2.md` và rà soát lệnh AWS CLI. Sinh viên trực tiếp chạy triển khai trên AWS Academy Learner Lab, kiểm chứng kết quả deployment (`d-SPZJR16FN`), chụp ảnh minh chứng và nắm rõ cơ chế hoạt động của từng hook script.
 
 ## Tài liệu AWS & Liquibase chính thức
 
