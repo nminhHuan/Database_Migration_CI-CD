@@ -57,17 +57,12 @@ Dựng hoàn chỉnh các thành phần lõi trên AWS Academy Learner Lab (`us-
 
 | Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit / Bằng chứng |
 |---|---|---|---:|---|
-| 15/12/2026 | Nguyễn Minh Huân | Đưa 2 file `.drawio` gốc vào `docs/`, cập nhật link trong `work/Tuan-1.md` theo nhận xét GVHD. | 0h40 | [work/Tuan-1.md](Tuan-1.md) · [docs/](../docs/) |
+| 15/12/2026 | Nguyễn Minh Huân | Đưa 2 file `.drawio` gốc vào `docs/`, cập nhật link trong `work/Tuan-1.md` theo nhận xét GVHD. | 0h15 | [work/Tuan-1.md](Tuan-1.md) · [docs/](../docs/) |
 | 15/12/2026 | Nguyễn Minh Huân | Viết Flask app (`app/`), Liquibase changelogs (`liquibase/`), `appspec.yml` & hook scripts (`scripts/`), tạo `guide/Tuan-2.md`. | 2h30 | `d6b23d6` · [appspec.yml](../appspec.yml) · [guide/Tuan-2.md](../guide/Tuan-2.md) |
 | 15/12/2026 | Nguyễn Minh Huân | Tạo 2 RDS PostgreSQL (`dev` & `prod`), cập nhật endpoint thật vào Secrets Manager, chụp minh chứng & Stop RDS. | 2h00 | `4179494` · [06-rds-dev-prod.png](../docs/bang-chung/06-rds-dev-prod.png) · [07-secrets-updated.png](../docs/bang-chung/07-secrets-updated.png) |
 | 17/12/2026 | Nguyễn Minh Huân | Tạo 2 EC2 `t3.micro` (`dev` & `prod`) cài CodeDeploy Agent, Java 17, Liquibase CLI, JDBC, Python/Flask; tạo CodeDeploy App & Deployment Groups (`dev-dg`, `prod-dg`). | 1h45 | [08-ec2-dev-prod.png](../docs/bang-chung/08-ec2-dev-prod.png) |
-| 17/12/2026 | Nguyễn Minh Huân | Đóng gói bundle lên S3, chạy deployment test `d-SPZJR16FN` lên `dev-dg` (`Succeeded`), chụp minh chứng, Stop EC2/RDS & hoàn thiện báo cáo Tuần 2. | 1h15 | `8a2b5d5` · [09-codedeploy-dev-succeeded.png](../docs/bang-chung/09-codedeploy-dev-succeeded.png) |
+| 17/12/2026 | Nguyễn Minh Huân | Đóng gói bundle lên S3, chạy deployment test `d-SPZJR16FN` lên `dev-dg` (`Succeeded`), chụp minh chứng, Stop EC2/RDS & hoàn thiện báo cáo Tuần 2. | 1h40 | `8a2b5d5` · [09-codedeploy-dev-succeeded.png](../docs/bang-chung/09-codedeploy-dev-succeeded.png) |
 | | | **Tổng** | **8h10** | |
-
-### Khai báo công cụ AI đã dùng (Tuần 2)
-
-- **Công cụ AI:** Antigravity (Gemini)
-- **Mức độ sử dụng:** Hỗ trợ viết khung code mẫu (`app/`, `liquibase/`, `scripts/`, `appspec.yml`), soạn hướng dẫn `guide/Tuan-2.md` và rà soát lệnh AWS CLI. Sinh viên trực tiếp chạy triển khai trên AWS Academy Learner Lab, kiểm chứng kết quả deployment (`d-SPZJR16FN`), chụp ảnh minh chứng và nắm rõ cơ chế hoạt động của từng hook script.
 
 ## Tài liệu AWS & Liquibase chính thức
 
