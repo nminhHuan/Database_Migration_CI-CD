@@ -1,0 +1,171 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: RDS PostgreSQL, EC2, and CodeDeploy resources using AWS Learner Lab LabRole/LabInstanceProfile
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: db-migration-cicd
+  OwnerTag:
+    Type: String
+    Default: NguyenMinhHuan-24110220
+  LabRoleArn:
+    Type: String
+    Description: Existing LabRole ARN in AWS Learner Lab (no IAM role creation)
+  LabInstanceProfileName:
+    Type: String
+    Default: LabInstanceProfile
+  EC2SecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+  RDSSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+  LatestAl2023AmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  DevDBPassword:
+    Type: String
+    NoEcho: true
+  ProdDBPassword:
+    Type: String
+    NoEcho: true
+
+Resources:
+  DevRDS:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: !Sub "${ProjectName}-dev-db"
+      DBInstanceClass: db.t3.micro
+      Engine: postgres
+      MasterUsername: dbadmin_dev
+      MasterUserPassword: !Ref DevDBPassword
+      DBName: appdb_dev
+      AllocatedStorage: "20"
+      StorageType: gp3
+      MultiAZ: false
+      PubliclyAccessible: false
+      BackupRetentionPeriod: 1
+      VPCSecurityGroups:
+        - !Ref RDSSecurityGroupId
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: dev
+
+  ProdRDS:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: !Sub "${ProjectName}-prod-db"
+      DBInstanceClass: db.t3.micro
+      Engine: postgres
+      MasterUsername: dbadmin_prod
+      MasterUserPassword: !Ref ProdDBPassword
+      DBName: appdb_prod
+      AllocatedStorage: "20"
+      StorageType: gp3
+      MultiAZ: false
+      PubliclyAccessible: false
+      BackupRetentionPeriod: 1
+      VPCSecurityGroups:
+        - !Ref RDSSecurityGroupId
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: prod
+
+  DevEC2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAl2023AmiId
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref LabInstanceProfileName
+      SecurityGroupIds:
+        - !Ref EC2SecurityGroupId
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 20
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-dev-ec2"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: dev
+
+  ProdEC2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAl2023AmiId
+      InstanceType: t3.micro
+      IamInstanceProfile: !Ref LabInstanceProfileName
+      SecurityGroupIds:
+        - !Ref EC2SecurityGroupId
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 20
+            VolumeType: gp3
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-prod-ec2"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: prod
+
+  CodeDeployApp:
+    Type: AWS::CodeDeploy::Application
+    Properties:
+      ApplicationName: !Sub "${ProjectName}-app"
+      ComputePlatform: Server
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+
+  DevDeploymentGroup:
+    Type: AWS::CodeDeploy::DeploymentGroup
+    Properties:
+      ApplicationName: !Ref CodeDeployApp
+      DeploymentGroupName: !Sub "${ProjectName}-dev-dg"
+      ServiceRoleArn: !Ref LabRoleArn
+      Ec2TagFilters:
+        - Key: Project
+          Value: !Ref ProjectName
+          Type: KEY_AND_VALUE
+        - Key: Environment
+          Value: dev
+          Type: KEY_AND_VALUE
+      AutoRollbackConfiguration:
+        Enabled: true
+        Events:
+          - DEPLOYMENT_FAILURE
+
+  ProdDeploymentGroup:
+    Type: AWS::CodeDeploy::DeploymentGroup
+    Properties:
+      ApplicationName: !Ref CodeDeployApp
+      DeploymentGroupName: !Sub "${ProjectName}-prod-dg"
+      ServiceRoleArn: !Ref LabRoleArn
+      Ec2TagFilters:
+        - Key: Project
+          Value: !Ref ProjectName
+          Type: KEY_AND_VALUE
+        - Key: Environment
+          Value: prod
+          Type: KEY_AND_VALUE
+      AutoRollbackConfiguration:
+        Enabled: true
+        Events:
+          - DEPLOYMENT_FAILURE

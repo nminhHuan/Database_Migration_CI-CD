@@ -1,0 +1,118 @@
+name: CI/CD Database Migration & App Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "liquibase/**"
+      - "scripts/**"
+      - "appspec.yml"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  S3_BUCKET: db-migration-cicd-artifacts-975050232778-us-east-1
+  CODEDEPLOY_APP: db-migration-cicd-app
+  DEV_DG: db-migration-cicd-dev-dg
+  PROD_DG: db-migration-cicd-prod-dg
+
+jobs:
+  validate:
+    name: Validate YAML & Package Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate YAML syntax (appspec & liquibase)
+        run: |
+          pip install -q pyyaml
+          python3 - <<'EOF'
+          import glob, yaml
+          files = ["appspec.yml"] + glob.glob("liquibase/**/*.yaml", recursive=True)
+          for f in files:
+              with open(f, "r", encoding="utf-8") as fh:
+                  yaml.safe_load(fh)
+              print(f"OK: {f}")
+          EOF
+
+      - name: Check no hardcoded AWS keys
+        run: |
+          if grep -rnE "AKIA[0-9A-Z]{16}|AWS_SECRET_ACCESS_KEY\s*=" app/ liquibase/ scripts/ appspec.yml; then
+            echo "ERROR: Potential hardcoded secret detected!"
+            exit 1
+          fi
+          echo "No hardcoded secrets found."
+
+      - name: Package CodeDeploy bundle
+        run: |
+          zip -r "bundle-${{ github.sha }}.zip" appspec.yml app/ liquibase/ scripts/
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codedeploy-bundle
+          path: "bundle-${{ github.sha }}.zip"
+
+  deploy-dev:
+    name: Deploy to Dev (RDS Dev + EC2 Dev)
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: codedeploy-bundle
+
+      - name: Configure AWS credentials (Learner Lab)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload bundle to S3
+        run: |
+          aws s3 cp "bundle-${{ github.sha }}.zip" "s3://${{ env.S3_BUCKET }}/builds/bundle-${{ github.sha }}.zip"
+
+      - name: Trigger CodeDeploy (Dev) & Wait
+        run: |
+          DEPLOY_ID=$(aws deploy create-deployment \
+            --application-name "${{ env.CODEDEPLOY_APP }}" \
+            --deployment-group-name "${{ env.DEV_DG }}" \
+            --s3-location "bucket=${{ env.S3_BUCKET }},key=builds/bundle-${{ github.sha }}.zip,bundleType=zip" \
+            --query "deploymentId" --output text)
+          echo "Dev Deployment ID: $DEPLOY_ID"
+          aws deploy wait deployment-successful --deployment-id "$DEPLOY_ID"
+
+  deploy-prod:
+    name: Deploy to Prod (RDS Prod + EC2 Prod)
+    needs: deploy-dev
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials (Learner Lab)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Trigger CodeDeploy (Prod) & Wait
+        run: |
+          DEPLOY_ID=$(aws deploy create-deployment \
+            --application-name "${{ env.CODEDEPLOY_APP }}" \
+            --deployment-group-name "${{ env.PROD_DG }}" \
+            --s3-location "bucket=${{ env.S3_BUCKET }},key=builds/bundle-${{ github.sha }}.zip,bundleType=zip" \
+            --query "deploymentId" --output text)
+          echo "Prod Deployment ID: $DEPLOY_ID"
+          aws deploy wait deployment-successful --deployment-id "$DEPLOY_ID"

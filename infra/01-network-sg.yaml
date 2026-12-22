@@ -1,0 +1,64 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Security Groups for Database Migration CI/CD (EC2 + RDS PostgreSQL)
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: db-migration-cicd
+  OwnerTag:
+    Type: String
+    Default: NguyenMinhHuan-24110220
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: Default VPC ID in us-east-1
+
+Resources:
+  EC2SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub "${ProjectName}-ec2-sg"
+      GroupDescription: Security group for EC2 instances running CodeDeploy Agent and Flask app
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5000
+          ToPort: 5000
+          CidrIp: 0.0.0.0/0
+          Description: Flask sample app health/items endpoint
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-ec2-sg"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: shared
+
+  RDSSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub "${ProjectName}-rds-sg"
+      GroupDescription: Security group for RDS PostgreSQL (only allows 5432 from EC2 SG)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref EC2SecurityGroup
+          Description: Allow PostgreSQL access only from EC2 SG
+      Tags:
+        - Key: Name
+          Value: !Sub "${ProjectName}-rds-sg"
+        - Key: Project
+          Value: !Ref ProjectName
+        - Key: Owner
+          Value: !Ref OwnerTag
+        - Key: Environment
+          Value: shared
+
+Outputs:
+  EC2SecurityGroupId:
+    Value: !Ref EC2SecurityGroup
+  RDSSecurityGroupId:
+    Value: !Ref RDSSecurityGroup
