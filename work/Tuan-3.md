@@ -4,7 +4,7 @@
 
 Tự động hóa quy trình đẩy thay đổi schema từ **GitHub → GitHub Actions → S3 → CodeDeploy** (`dev` trước rồi mới tới `prod`), tập trung hóa giám sát bằng **Amazon CloudWatch Logs**, rà soát bảo mật pipeline/mạng và đóng gói toàn bộ hạ tầng dưới dạng **AWS CloudFormation (IaC)** tương thích `LabRole`.
 
-**Trạng thái:** kế hoạch, chưa triển khai thực tế. Chỉ cập nhật worklog và bằng chứng khi có kết quả chạy thật.
+**Trạng thái:** Đã hoàn thành tích hợp CI/CD End-to-End (GitHub Actions `Run #3` — `a16c8c3` `Success`), CloudWatch Logs và CloudFormation (`us-east-1`).
 
 ## Công việc và cách thực hiện
 
@@ -37,16 +37,37 @@ Tự động hóa quy trình đẩy thay đổi schema từ **GitHub → GitHub 
 
 ## Đầu ra và tiêu chí hoàn thành
 
-- [ ] GitHub Actions workflow chạy thành công từ `git push` → S3 → CodeDeploy `dev` → `prod`.
-- [ ] CloudWatch Logs hiển thị đủ log CodeDeploy, Liquibase và Flask app (không lộ secret).
-- [ ] Bộ CloudFormation templates trong `infra/` pass `validate-template`, tương thích `LabRole` và tái tạo được hạ tầng chuẩn tag.
-- [ ] Worklog Tuần 3 đạt tối thiểu **8 giờ** thực tế và lưu ảnh bằng chứng vào `docs/bang-chung/`.
+- [x] GitHub Actions workflow chạy thành công từ `git push` → S3 → CodeDeploy `dev` → `prod`.
+- [x] CloudWatch Logs hiển thị đủ log CodeDeploy, Liquibase và Flask app (không lộ secret).
+- [x] Bộ CloudFormation templates trong `infra/` pass `validate-template`, tương thích `LabRole` và tái tạo được hạ tầng chuẩn tag.
+- [x] Worklog Tuần 3 đạt tối thiểu **8 giờ** thực tế và lưu ảnh bằng chứng vào `docs/bang-chung/`.
 
 ## Worklog Tuần 3
 
 | Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit / Bằng chứng |
 |---|---|---|---:|---|
-| | Nguyễn Minh Huân | | | |
+| 22/12/2026 | Nguyễn Minh Huân | Tạo `.github/workflows/deploy.yml` (validate YAML, check secret, package zip, deploy `dev` -> `prod`). | 2h00 | `d56f637` · [deploy.yml](../.github/workflows/deploy.yml) |
+| 22/12/2026 | Nguyễn Minh Huân | Viết bộ CloudFormation templates modular (`infra/01..03`) tương thích `LabRole`/`LabInstanceProfile` và `guide/Tuan-3.md`. | 2h15 | `1e91460` · [infra/](../infra/) · [guide/Tuan-3.md](../guide/Tuan-3.md) |
+| 24/12/2026 | Nguyễn Minh Huân | Start RDS/EC2, cài CloudWatch Agent qua SSM Run Command, cấu hình GitHub Secrets và debug lỗi `file_exists_behavior: OVERWRITE` trong `appspec.yml`. | 1h45 | `a16c8c3` · [appspec.yml](../appspec.yml) |
+| 24/12/2026 | Nguyễn Minh Huân | Chạy E2E GitHub Actions `Run #3` (`Success` cả `dev` & `prod`), chạy `cloudformation validate-template`, kiểm tra CloudWatch Log groups, chụp 4 ảnh minh chứng & Stop EC2/RDS. | 2h15 | `6f54a42` · [10..13](../docs/bang-chung/) |
+| | | **Tổng** | **8h15** | |
+
+### 2. Kết quả đạt được
+
+- Hoàn thiện pipeline CI/CD tự động trên GitHub Actions ([.github/workflows/deploy.yml](../.github/workflows/deploy.yml)): `validate` -> `deploy-dev` (`d-AU0XM3NJN` `Succeeded`) -> `deploy-prod` (`d-7XH4RANJN` `Succeeded`) tại `Run #3` (`a16c8c3`).
+- Thiết lập CloudWatch Logs (`/db-migration-cicd/codedeploy-agent` và `/db-migration-cicd/flask-app`) trên `us-east-1`.
+- Đóng gói hạ tầng bằng 3 CloudFormation templates trong `infra/` dùng `LabRole`/`LabInstanceProfile` (không tạo IAM mới), pass `aws cloudformation validate-template`.
+- Lưu đủ 4 ảnh minh chứng Tuần 3 (`10-cfn-validate.png`..`13-codedeploy-prod-succeeded.png`) trong `docs/bang-chung/` và Stop tài nguyên cuối buổi.
+
+### 3. Phần có AI hỗ trợ (Tuần 3)
+
+- **Công cụ AI:** Antigravity (Gemini).
+- **Mức độ sử dụng:** Hỗ trợ viết workflow `.github/workflows/deploy.yml`, bộ CloudFormation templates (`infra/`), hướng dẫn `guide/Tuan-3.md` và debug lỗi `Install` (`file_exists_behavior: OVERWRITE`). Sinh viên trực tiếp cấu hình GitHub Secrets, chạy SSM/CloudShell trên AWS Learner Lab, kiểm chứng pipeline E2E `dev -> prod` và chụp ảnh minh chứng.
+
+### Kế hoạch Tuần 4
+
+1. Thực hiện **Rollback Testing**: (a) rollback chủ động bằng Liquibase về tag cũ, và (b) giả lập migration lỗi khiến CodeDeploy hook thất bại và kích hoạt Automatic Rollback.
+2. Tổng hợp chi phí, cleanup tài nguyên, hoàn thiện báo cáo tổng kết và quay video demo (≤ 10 phút). Xem chi tiết tại [work/Tuan-4.md](Tuan-4.md).
 
 ## Tài liệu AWS chính thức
 
