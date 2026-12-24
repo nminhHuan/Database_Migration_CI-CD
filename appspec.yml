@@ -3,6 +3,7 @@ os: linux
 files:
   - source: /
     destination: /opt/db-migration-app
+file_exists_behavior: OVERWRITE
 permissions:
   - object: /opt/db-migration-app/scripts
     pattern: "*.sh"
